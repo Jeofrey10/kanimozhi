@@ -1,0 +1,77 @@
+@theme {
+  /* Vice City Sunset Tokens */
+  --color-lavender: #8882B0;
+  --color-dusky: #755078;
+  --color-coral: #F18A83;
+  --color-miami: #D77A9D;
+  --color-peach: #FFAE62;
+  --color-gold: #FFD078;
+  --color-palm: #382B45;
+  --color-burgundy: #382B45;
+  --color-plum: #241426;
+  --color-cream: #FFF0DC;
+
+  /* Editorial Magazine Neutral Tokens */
+  --color-paper: #F5F3EF;
+  --color-ink: #171515;
+  --color-softgray: #D8D4D0;
+
+  --font-display: 'Anton', 'Oswald', 'Bebas Neue', Impact, sans-serif;
+  --font-condensed: 'Bebas Neue', 'Oswald', 'Anton', sans-serif;
+  --font-editorial: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  /* Vice City Sunset Palette */
+  --color-lavender-sky: #8882B0;
+  --color-dusky-purple: #755078;
+  --color-sunset-pink: #D77A9D;
+  --color-horizon-coral: #F18A83;
+  --color-golden-orange: #FFAE62;
+  --color-sunset-yellow: #FFD078;
+  --color-deep-palm: #382B45;
+  --color-midnight-plum: #241426;
+  --color-warm-cream: #FFF0DC;
+
+  /* Editorial Neutrals */
+  --color-paper-white: #F5F3EF;
+  --color-ink-black: #171515;
+  --color-soft-gray: #D8D4D0;
+
+  /* Surface & Ink Tokens */
+  --surface-canvas: #241426;
+  --surface-paper: #F5F3EF;
+  --surface-palm: #382B45;
+
+  --ink-primary: #FFF0DC;
+  --ink-dark: #171515;
+
+  /* Typography */
+  --font-display-stack: 'Anton', 'Oswald', 'Bebas Neue', Impact, sans-serif;
+  --font-condensed-stack: 'Bebas Neue', 'Oswald', 'Anton', sans-serif;
+  --font-editorial-stack: 'Playfair Display', Georgia, serif;
+  --font-body-stack: 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Spacing & Layout */
+  --container-max: 1380px;
+  --section-py: clamp(5rem, 8.5vw, 9rem);
+  --gutter-x: clamp(1.25rem, 4vw, 3.75rem);
+
+  /* Motion */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-reveal: 850ms;
+
+  /* Premium Glassmorphism Tokens */
+  --glass-bg-charcoal: rgba(23, 21, 21, 0.56);
+  --glass-bg-plum: rgba(36, 20, 38, 0.64);
+  --glass-bg-warm: rgba(255, 240, 220, 0.09);
+  --glass-border-champagne: rgba(255, 224, 178, 0.24);
+  --glass-border-hover: rgba(255, 208, 120, 0.48);
+  --glass-highlight: rgba(255, 240, 220, 0.14);
+  --glass-blur-sm: 12px;
+  --glass-blur-md: 16px;
+  --glass-blur-lg: 22px;
+  --glass-shadow: 0 24px 64px rgba(15, 10, 18, 0.42), inset 0 1px 0 rgba(255, 240, 220, 0.14);
+}
