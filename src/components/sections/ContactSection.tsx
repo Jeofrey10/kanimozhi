@@ -27,19 +27,19 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="overflow-hidden bg-aubergine pt-[clamp(5rem,10vw,9.5rem)] text-mist"
+      className="overflow-hidden bg-aubergine pt-(--section-y) text-mist"
     >
       <div ref={signedRef} className="signed wrap">
         <h2 id="contact-heading" className="section-title">
           <InkText text="Let’s create something." />
         </h2>
-        <p style={order(0)} className="sign-item mt-6 text-lg sm:text-xl">
+        <p style={order(0)} className="sign-item mt-3 md:mt-6 md:text-xl">
           Have a project or an opportunity? Write to me or call.
         </p>
 
         <div
           style={order(1)}
-          className="sign-item mt-12 flex flex-wrap items-center gap-x-8 gap-y-5"
+          className="sign-item mt-6 flex flex-wrap items-center md:mt-12 gap-x-8 gap-y-4 md:gap-y-5"
         >
           <a
             href={`mailto:${CONTACT.email}`}
@@ -64,7 +64,7 @@ export function ContactSection() {
 
         <p
           style={order(2)}
-          className="sign-item mt-6 flex flex-wrap gap-x-10 gap-y-4 text-xl"
+          className="sign-item mt-4 flex flex-wrap gap-x-10 gap-y-4 text-lg md:mt-6 md:text-xl"
         >
           <a href={CONTACT.phoneHref} className="text-link">
             {CONTACT.phoneDisplay}
@@ -77,7 +77,7 @@ export function ContactSection() {
         </p>
       </div>
 
-      <footer ref={footerRef} className="wrap pb-8 pt-24 md:pt-32">
+      <footer ref={footerRef} className="wrap pb-5 pt-8 md:pb-8 md:pt-32">
         <p
           lang="ta"
           aria-label={`${IDENTITY.firstName}, in Tamil`}
@@ -86,7 +86,7 @@ export function ContactSection() {
         >
           {IDENTITY.tamilName}
         </p>
-        <div className="mt-8 flex flex-wrap justify-between gap-x-8 gap-y-2 text-base text-mist/75">
+        <div className="mt-2 flex md:mt-8 flex-wrap justify-between gap-x-8 gap-y-2 text-base text-mist/75">
           <p>© 2026 {IDENTITY.name}. Made in Madurai, India.</p>
           <a href="#home" className="text-link">
             Back to top

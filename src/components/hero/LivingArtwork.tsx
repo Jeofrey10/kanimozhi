@@ -55,7 +55,7 @@ export function LivingArtwork() {
       ref={ref}
       role="img"
       aria-label="Illustrated portrait of Kanimozhi holding a laptop, with palm trees against a pink and orange sunset"
-      className="hero-art relative aspect-[4/5] w-full overflow-hidden lg:aspect-[3/4] lg:h-[max(34rem,calc(100svh-var(--header-h)))] lg:w-auto lg:max-w-[48vw]"
+      className="hero-art relative w-full overflow-hidden max-md:min-h-72 max-md:flex-1 md:aspect-[4/5] lg:aspect-[3/4] lg:h-[max(34rem,calc(100svh-var(--header-h)))] lg:w-auto lg:max-w-[48vw]"
     >
       <div className="art-sky absolute inset-0">
         <img

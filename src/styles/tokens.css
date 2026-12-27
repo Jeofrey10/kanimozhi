@@ -17,6 +17,14 @@
 }
 
 :root {
-  --header-h: 4.5rem;
+  --header-h: 3.5rem;
   --gutter: clamp(1.25rem, 4.2vw, 4rem);
+  --section-y: 3.25rem;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --header-h: 4.5rem;
+    --section-y: clamp(5rem, 10vw, 9.5rem);
+  }
 }

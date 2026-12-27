@@ -13,7 +13,7 @@ function ReadAlong({ paragraphs }: { paragraphs: string[] }) {
   return (
     <div
       ref={ref}
-      className="mt-8 max-w-[36rem] space-y-5 text-lg sm:text-xl sm:leading-relaxed"
+      className="mt-4 max-w-[36rem] space-y-3 md:mt-8 md:space-y-5 md:text-xl md:leading-relaxed"
     >
       {paragraphs.map((text) => (
         <p key={text}>
@@ -42,7 +42,7 @@ export function AboutSection() {
       className="overflow-hidden bg-studio"
     >
       <div className="wrap grid lg:grid-cols-12 lg:gap-x-8">
-        <div className="pt-20 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:self-center lg:py-32">
+        <div className="pt-13 md:pt-20 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:self-center lg:py-32">
           <h2 id="about-heading" className="section-title">
             <InkText text={ABOUT.heading} />
           </h2>
@@ -50,7 +50,7 @@ export function AboutSection() {
         </div>
         <div
           ref={portraitRef}
-          className="mx-auto mt-6 w-full max-w-[42rem] self-end overflow-hidden lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:mt-16"
+          className="mx-auto mt-2 w-full max-w-60 md:mt-6 md:max-w-[42rem] self-end overflow-hidden lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:mt-16"
         >
           <img
             src={portrait}
