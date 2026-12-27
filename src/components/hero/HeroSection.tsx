@@ -1,165 +1,281 @@
-import { useEffect, useState } from 'react';
-import { ArrowDownRight, Download, MapPin } from 'lucide-react';
-import { PORTFOLIO_IDENTITY } from '../../data/portfolio';
-import { useParallax } from '../../hooks/useParallax';
-import { GlassButton, GlassSurface } from '../ui/Glass';
-import { HeroPortraitFrame } from './HeroPortraitFrame';
-import { ResumeModal } from './ResumeModal';
-import { SunsetPalmsBackdrop } from './SunsetPalmsBackdrop';
+import { useRef } from 'react';
+import figure from '../../assets/hero-figure.webp';
+import { CONTACT, IDENTITY } from '../../data/portfolio';
+import { gsap, MOTION_OK, useGSAP } from '../../lib/motion';
+import { Backdrop } from '../scene/Backdrop';
+import { COVER_PANELS, panelStyle } from './coverPanels';
 
+const resumeRequest = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Résumé request')}`;
+
+/**
+ * The page opens as a game cover assembled from Kanimozhi's own artwork.
+ * Scrolling flies the outer panels away and opens the middle one into the
+ * full sunset scene, with her name standing behind her.
+ */
 export function HeroSection() {
-  const [mounted, setMounted] = useState(false);
-  const [resumeModalOpen, setResumeModalOpen] = useState(false);
-  const parallax = useParallax(0.14);
+  const ref = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setMounted(true));
-    return () => cancelAnimationFrame(id);
-  }, []);
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(
+        { motion: MOTION_OK, wide: '(min-aspect-ratio: 1/1)' },
+        (context) => {
+          const { motion, wide } = context.conditions as Record<
+            string,
+            boolean
+          >;
+          if (!motion) return;
+
+          const panels = gsap.utils
+            .toArray<HTMLElement>('.cover-panel')
+            .filter((el) => el.offsetParent !== null);
+
+          // Arrival: panels drop into the frame, then the title lands on them.
+          gsap
+            .timeline({ defaults: { ease: 'expo.out' } })
+            .from('.hero-world', { '--reveal': 0, duration: 1.3 }, 0.1)
+            .from(
+              panels.map((p) => p.firstElementChild),
+              {
+                scale: 1.5,
+                opacity: 0,
+                duration: 1.1,
+                stagger: { each: 0.09, from: 'random' },
+              },
+              0.25,
+            )
+            .from(
+              '.hero-logo .letter',
+              {
+                scale: 2.4,
+                opacity: 0,
+                duration: 0.7,
+                stagger: (i) => (i % IDENTITY.firstName.length) * 0.05,
+                ease: 'back.out(1.4)',
+              },
+              0.8,
+            )
+            .from(
+              '.hero-bar > *',
+              { y: 24, opacity: 0, stagger: 0.1, duration: 0.9 },
+              1.3,
+            );
+
+          // Dive: scrubbed to the scroll while the stage is held in place.
+          const tl = gsap.timeline({
+            defaults: { ease: 'none' },
+            scrollTrigger: {
+              trigger: ref.current,
+              start: 'top top',
+              end: 'bottom bottom',
+              scrub: 0.6,
+              invalidateOnRefresh: true,
+            },
+          });
+
+          panels.forEach((panel) => {
+            const fromCentre = (axis: 'x' | 'y') => () => {
+              const box = panel.getBoundingClientRect();
+              return axis === 'x'
+                ? (box.left + box.width / 2 - innerWidth / 2) * 1.5
+                : (box.top + box.height / 2 - innerHeight / 2) * 1.2;
+            };
+            tl.to(
+              panel,
+              {
+                x: fromCentre('x'),
+                y: fromCentre('y'),
+                rotation: gsap.utils.random(-14, 14),
+                duration: 0.5,
+                ease: 'power1.in',
+              },
+              0,
+            );
+          });
+
+          tl.to('.hero-bar', { autoAlpha: 0, y: 40, duration: 0.15 }, 0)
+            .to(
+              '.hero-logo',
+              { scale: 1.5, autoAlpha: 0, duration: 0.28, ease: 'power1.in' },
+              0.04,
+            )
+            .to(
+              '.hero-world',
+              { '--open': 1, duration: 0.55, ease: 'power2.inOut' },
+              0.04,
+            )
+            .fromTo(
+              '[data-layer="sky"]',
+              { scale: 1.25 },
+              { scale: 1.02, duration: 1 },
+              0,
+            )
+            .fromTo(
+              '[data-layer="city"]',
+              { yPercent: 22, scale: 1.15 },
+              { yPercent: 0, scale: 1, duration: 1 },
+              0,
+            )
+            .fromTo(
+              '[data-layer="palm-left"]',
+              { xPercent: -60 },
+              { xPercent: 0, duration: 0.75, ease: 'power1.out' },
+              0.2,
+            )
+            .fromTo(
+              '[data-layer="palm-right"]',
+              { xPercent: 60 },
+              { xPercent: 0, duration: 0.75, ease: 'power1.out' },
+              0.2,
+            )
+            .fromTo(
+              '.hero-behind',
+              { yPercent: 70, opacity: 0 },
+              { yPercent: 0, opacity: 1, duration: 0.42, ease: 'power2.out' },
+              0.38,
+            )
+            .fromTo(
+              '.hero-figure',
+              { '--at': 0 },
+              { '--at': 1, duration: 0.6, ease: 'power1.inOut' },
+              0.04,
+            )
+            .fromTo(
+              '.hero-intro',
+              { y: 60, autoAlpha: 0 },
+              { y: 0, autoAlpha: 1, duration: 0.25, ease: 'power2.out' },
+              0.62,
+            )
+            .to({}, { duration: 0.1 });
+
+          // As the next card slides over, the scene sinks back and dims.
+          gsap.to('.hero-dim', {
+            opacity: 0.75,
+            ease: 'none',
+            scrollTrigger: {
+              // Outside this component's scope, so looked up directly.
+              trigger: document.getElementById('about'),
+              start: 'top bottom',
+              end: 'top top',
+              scrub: true,
+            },
+          });
+
+          if (!wide || !matchMedia('(hover: hover)').matches) return;
+
+          // Pointer depth, on wrappers the scroll timeline does not touch.
+          const movers = [
+            { el: '.figure-depth', by: 16 },
+            { el: '.behind-depth', by: -14 },
+            { el: '.cover', by: -7 },
+          ].map(({ el, by }) => ({
+            by,
+            x: gsap.quickTo(el, 'x', { duration: 0.9, ease: 'power3' }),
+            y: gsap.quickTo(el, 'y', { duration: 0.9, ease: 'power3' }),
+          }));
+          const onMove = (e: PointerEvent) => {
+            const x = (e.clientX / innerWidth) * 2 - 1;
+            const y = (e.clientY / innerHeight) * 2 - 1;
+            movers.forEach((m) => {
+              m.x(x * m.by);
+              m.y(y * m.by * 0.5);
+            });
+          };
+          window.addEventListener('pointermove', onMove, { passive: true });
+          return () => window.removeEventListener('pointermove', onMove);
+        },
+      );
+    },
+    { scope: ref },
+  );
+
+  const letters = Array.from(IDENTITY.firstName.toUpperCase());
 
   return (
-    <section
-      id="home"
-      aria-label="Kanimozhi M — Hero"
-      className="relative min-h-[100svh] w-full overflow-hidden bg-vice-sunset pt-20 pb-10 sm:pt-24 sm:pb-14 lg:pt-28 lg:pb-14 flex flex-col justify-between"
-    >
-      {/* LAYER 01: Full-Viewport Vice City Sunset Sky + Subtle Horizon Bloom */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="animate-sunset-drift absolute left-1/2 -translate-x-1/2 bottom-[-14%] h-[62vh] w-[92vw] rounded-full bg-[radial-gradient(circle,rgba(255,208,120,0.55)_0%,rgba(255,174,98,0.3)_38%,transparent_72%)] blur-2xl" />
-        <div className="animate-sunset-drift absolute -top-[10%] left-[12%] h-[48vh] w-[76vw] rounded-full bg-[radial-gradient(circle,rgba(136,130,176,0.28)_0%,rgba(215,122,157,0.16)_48%,transparent_75%)] blur-2xl" />
-      </div>
-
-      {/* LAYER 02: Asymmetric Tropical Palm Tree Silhouettes Framing Both Edges */}
-      <SunsetPalmsBackdrop parallaxOffset={parallax} />
-
-      {/* LAYER 04: Restrained Atmospheric Readability Scrim */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-plum/60 via-plum/25 to-transparent" />
-        <div className="absolute inset-y-0 left-0 w-full lg:w-[68%] bg-[radial-gradient(ellipse_at_24%_60%,rgba(36,20,38,0.48)_0%,rgba(56,43,69,0.22)_46%,transparent_74%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-28 sm:h-36 bg-gradient-to-t from-plum via-plum/50 to-transparent" />
-      </div>
-
-      {/* Top Editorial Metadata Strip */}
-      <div className="editorial-container relative z-20">
-        <div
-          className={`flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-b border-cream/25 pb-3 sm:pb-4 text-[10px] sm:text-xs tracking-[0.22em] uppercase transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            mounted ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-3'
-          }`}
-        >
-          <span className="inline-flex items-center gap-2 text-cream font-medium drop-shadow-[0_1px_8px_rgba(36,20,38,0.55)]">
-            <MapPin className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-            {PORTFOLIO_IDENTITY.location}
-          </span>
-          <span className="text-cream font-medium drop-shadow-[0_1px_8px_rgba(36,20,38,0.55)]">
-            {PORTFOLIO_IDENTITY.role}
-          </span>
+    <section ref={ref} id="home" aria-label="Introduction" className="hero">
+      <div className="hero-stage">
+        <div className="cover" aria-hidden="true">
+          {COVER_PANELS.map((panel) => (
+            <div key={panel.id} className="contents">
+              {(['wide', 'tall'] as const).map(
+                (shape) =>
+                  panel[shape].length > 0 && (
+                    <div
+                      key={shape}
+                      className={`cover-panel ${shape}`}
+                      style={panelStyle(panel[shape])}
+                    >
+                      <div className={`size-full ${panel.className ?? ''}`}>
+                        <img
+                          src={panel.image}
+                          alt=""
+                          className="size-full object-cover"
+                        />
+                      </div>
+                    </div>
+                  ),
+              )}
+            </div>
+          ))}
         </div>
-      </div>
 
-      {/* Shamel-Inspired Asymmetric Editorial Cover Stage */}
-      <div className="editorial-container relative z-20 my-auto py-6 sm:py-8 lg:py-4">
-        {/* Top Overlapping Full-Width Display Banner on Large Screens */}
-        <div className="grid items-center gap-7 sm:gap-9 lg:grid-cols-12 lg:gap-10">
-          {/* Left Editorial Column */}
-          <div className="relative z-10 lg:col-span-7 order-2 lg:order-1">
-            <div
-              className={`transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-              }`}
-            >
-              <div className="mb-3 flex flex-wrap items-center gap-3">
-                <span className="glass-surface inline-block px-2.5 py-1 text-gold editorial-kicker">
-                  ISSUE 01 // PORTFOLIO COVER
-                </span>
-                <span className="text-[10px] tracking-[0.22em] uppercase text-cream/85 font-condensed">
-                  CREATIVE TECHNOLOGIST
-                </span>
-              </div>
-
-              <h1 className="font-display text-[clamp(2.8rem,12.2vw,5.75rem)] sm:text-[clamp(4.1rem,9.5vw,6.2rem)] lg:text-[clamp(4.2rem,6.4vw,7.6rem)] xl:text-[clamp(5.2rem,6.8vw,8.5rem)] leading-[0.88] tracking-[0.015em] select-none drop-shadow-[0_12px_32px_rgba(36,20,38,0.72)]">
-                <span className="text-hero-cream">
-                  {PORTFOLIO_IDENTITY.heroFirstName}
-                </span>{' '}
-                <span className="text-sunset-gradient">
-                  {PORTFOLIO_IDENTITY.heroInitial}
-                </span>
-              </h1>
-            </div>
-
-            {/* Editorial Introduction Panel */}
-            <GlassSurface
-              className={`mt-4 sm:mt-7 max-w-xl border-l-2 border-l-gold px-4 py-3 sm:px-6 sm:py-4 transition-all duration-1000 delay-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
-              }`}
-            >
-              <p className="font-editorial italic text-base sm:text-xl text-gold">
-                {PORTFOLIO_IDENTITY.brandName} — Software, Web, AI &amp; Visual Design
-              </p>
-              <p className="mt-1.5 sm:mt-2 text-xs sm:text-base leading-relaxed text-cream/95">
-                {PORTFOLIO_IDENTITY.heroIntro}
-              </p>
-            </GlassSurface>
-
-            {/* Minimal Editorial CTAs */}
-            <div
-              className={`mt-5 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-4 transition-all duration-1000 delay-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
-              }`}
-            >
-              <a
-                href="#work"
-                className="group inline-flex items-center gap-2.5 bg-paper px-5 sm:px-7 py-3 sm:py-3.5 text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase text-ink shadow-[0_12px_30px_rgba(23,21,21,0.35)] transition-all duration-300 hover:bg-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
-              >
-                <span>Explore Portfolio</span>
-                <ArrowDownRight className="h-4 w-4 text-ink transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-              </a>
-
-              <GlassButton
-                onClick={() => setResumeModalOpen(true)}
-                className="group px-5 sm:px-7 py-3 sm:py-3.5 text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase"
-              >
-                <Download className="h-4 w-4 text-gold transition-transform duration-300 group-hover:-translate-y-0.5" />
-                <span>Download Resume</span>
-              </GlassButton>
-            </div>
+        <div className="hero-world">
+          <Backdrop eager />
+          <div className="behind-depth">
+            <p className="hero-behind" aria-hidden="true">
+              {IDENTITY.firstName}
+            </p>
           </div>
-
-          {/* Right Overlapping Dual-Frame Editorial Visual Column */}
-          <div className="relative z-20 lg:col-span-5 order-1 lg:order-2 flex justify-center lg:justify-end">
-            <div className="relative flex items-center justify-center">
-              <HeroPortraitFrame parallaxOffset={parallax} mounted={mounted} />
-
-              <div
-                aria-hidden="true"
-                className={`pointer-events-none hidden lg:flex vertical-label absolute -right-7 top-6 items-center gap-2 text-[10px] tracking-[0.28em] uppercase text-cream/85 font-condensed transition-opacity duration-1000 delay-300 ${
-                  mounted ? 'opacity-100' : 'opacity-0'
-                }`}
-              >
-                <span>{PORTFOLIO_IDENTITY.brandName} — EDITION</span>
-              </div>
-            </div>
+          <div className="figure-depth">
+            <img
+              src={figure}
+              width={768}
+              height={1024}
+              fetchPriority="high"
+              alt="Illustrated portrait of Kanimozhi holding a laptop in front of a sunset city bay"
+              className="hero-figure"
+            />
           </div>
+          <div className="hero-shade" />
+          <p className="hero-intro">{IDENTITY.intro}</p>
+          <div className="hero-dim" />
         </div>
-      </div>
 
-      {/* Bottom Editorial Ticker */}
-      <div className="editorial-container relative z-20">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-cream/25 pt-3 sm:pt-4 text-[10px] sm:text-[11px] tracking-[0.22em] uppercase text-cream/85">
-          <span>01 // EDITORIAL COVER</span>
-          <a
-            href="#about"
-            className="inline-flex items-center gap-2 text-gold transition-colors hover:text-cream"
-          >
-            <span>Scroll to index</span>
-            <span aria-hidden="true" className="inline-block h-px w-8 bg-gold/80" />
+        <h1 className="hero-logo">
+          <span className="sr-only">{IDENTITY.name}</span>
+          {/* Outline first, fill on top, so no outline covers a neighbour. */}
+          {['title-edge', 'title-face'].map((layer) => (
+            <span key={layer} className={layer} aria-hidden="true">
+              {letters.map((letter, i) => (
+                <span key={i} className="letter">
+                  {letter}
+                </span>
+              ))}
+            </span>
+          ))}
+        </h1>
+
+        <div className="hero-bar">
+          <p>
+            <strong>Computer science engineering student</strong>
+            <br />
+            Madurai, India
+          </p>
+          <a href="#work" className="button primary">
+            See my work
           </a>
+          {CONTACT.resumeUrl ? (
+            <a href={CONTACT.resumeUrl} download className="button">
+              Download résumé
+            </a>
+          ) : (
+            <a href={resumeRequest} className="button">
+              Request résumé
+            </a>
+          )}
         </div>
       </div>
-
-      <ResumeModal
-        open={resumeModalOpen}
-        onClose={() => setResumeModalOpen(false)}
-      />
     </section>
   );
 }

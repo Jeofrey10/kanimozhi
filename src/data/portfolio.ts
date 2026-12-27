@@ -1,133 +1,121 @@
+import creatorsArt from '../assets/projects/creators-scene.webp';
+import illoraArt from '../assets/projects/illora-ai-scene.webp';
+import pixwallArt from '../assets/projects/pixwall-scene.webp';
+import voxArt from '../assets/projects/vox-ai-scene.webp';
 import type {
   CertificationItem,
   EducationItem,
-  LanguageItem,
   NavItem,
   ProjectItem,
   SkillGroup,
 } from '../types/portfolio';
 
-export const PORTFOLIO_IDENTITY = {
-  brandName: 'KANIMOZHI M',
-  heroName: 'KANIMOZHI M',
-  heroFirstName: 'KANIMOZHI',
-  heroInitial: 'M',
-  location: 'MADURAI, INDIA',
-  role: 'COMPUTER SCIENCE ENGINEERING STUDENT',
-  heroIntro:
-    'Building across software engineering, web technologies, AI-driven concepts, and visual storytelling — shaped with cinematic restraint and technical curiosity.',
-  resumePlaceholderNote:
-    'Resume PDF placeholder for Kanimozhi M — ready to link when supplied.',
+export const IDENTITY = {
+  name: 'Kanimozhi M',
+  firstName: 'Kanimozhi',
+  tamilName: 'கனிமொழி',
+  intro:
+    'I’m a computer science engineering student in Madurai, India. I build software, web and AI concepts, and design the posters, logos and brands that go with them.',
+};
+
+export const CONTACT = {
+  email: 'kkanimozhi927@gmail.com',
+  phoneDisplay: '+91 88258 18646',
+  phoneHref: 'tel:+918825818646',
+  /** Put the PDF in /public and set e.g. '/resume.pdf'. While empty, the hero button requests it by email. */
+  resumeUrl: '',
+  /** Set the full profile URL to show the Instagram link in the contact section. */
+  instagramUrl: '',
 };
 
 export const NAV_ITEMS: NavItem[] = [
-  { id: 'home', label: 'HOME', href: '#home' },
-  { id: 'about', label: 'ABOUT', href: '#about' },
-  { id: 'work', label: 'WORK', href: '#work' },
-  { id: 'contact', label: 'CONTACT', href: '#contact' },
+  { id: 'about', label: 'About' },
+  { id: 'work', label: 'Work' },
+  { id: 'skills', label: 'Skills', wideOnly: true },
+  { id: 'certificates', label: 'Certificates', wideOnly: true },
+  { id: 'contact', label: 'Contact' },
 ];
 
-export const FOOTER_EXPLORE_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Projects', href: '#work' },
-  { label: 'Education', href: '#education' },
-  { label: 'Contact', href: '#contact' },
-] as const;
-
-export const ABOUT_CONTENT = {
-  kicker: 'SECTION 02 // INTRODUCTION',
-  heading: 'MORE THAN JUST CODE.',
-  lead: 'A Computer Science Engineering student bridging structured systems with expressive visual craft.',
+export const ABOUT = {
+  heading: 'More than just code',
   paragraphs: [
-    'Based in Madurai, India, Kanimozhi M is a Computer Science Engineering student exploring how thoughtful engineering and visual direction meet.',
-    'Her interests span software development, modern web technologies, and AI-driven application concepts alongside graphic design, poster composition, branding, and content creation.',
-  ],
-  focusPillars: [
-    'Software Development',
-    'Web Technologies',
-    'AI-Driven Applications',
-    'Graphic Design & Content Creation',
+    'I’m interested in where careful engineering and visual direction meet. That covers software development, modern web technologies and AI-driven applications, alongside graphic design, poster composition, branding and content creation.',
+    'I’m rooted in Madurai, with an eye for sunset-lit frames, bold poster typography, and ideas that turn technical concepts into clear human experiences.',
   ],
 };
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: 'programming',
-    index: '01',
-    category: 'PROGRAMMING',
-    subtitle: 'Core languages & problem solving',
+    category: 'Programming',
     items: ['C', 'C++', 'Python', 'Java', 'JavaScript'],
   },
   {
     id: 'web-development',
-    index: '02',
-    category: 'WEB DEVELOPMENT',
-    subtitle: 'Interfaces & responsive architecture',
-    items: ['HTML', 'CSS', 'React (Project Use)', 'Responsive UI Design'],
+    category: 'Web development',
+    items: ['HTML', 'CSS', 'React (project use)', 'Responsive UI design'],
   },
   {
     id: 'creative',
-    index: '03',
-    category: 'CREATIVE DESIGN',
-    subtitle: 'Visual identity & editorial media',
+    category: 'Creative design',
     items: [
-      'Graphic Design',
-      'Poster Design',
-      'Logo Design',
-      'Video Editing',
-      'Content Creation',
+      'Graphic design',
+      'Poster design',
+      'Logo design',
+      'Video editing',
+      'Content creation',
     ],
+  },
+  {
+    id: 'languages',
+    category: 'Languages (highly proficient)',
+    items: ['Tamil', 'English'],
   },
 ];
 
 export const PROJECTS: ProjectItem[] = [
   {
-    number: '01',
-    title: 'VOX AI',
-    subtitle: 'Voice-Native Retail Operating System for MSMEs',
+    id: 'vox-ai',
+    title: 'Vox AI',
+    subtitle: 'Voice-native retail operating system for MSMEs',
     status: 'Concept',
     description:
-      'Designed a voice-enabled retail system concept to simplify billing and inventory workflows for small businesses.',
-    architecture:
-      'Voice input, backend services, database and web dashboard.',
+      'A voice-enabled retail system concept that simplifies billing and inventory for small businesses. Voice input feeds backend services, a database and a web dashboard.',
     technologies: ['Python', 'FastAPI', 'React', 'PostgreSQL'],
-    accentColor: '#F18A83',
-    moodLabel: 'SYSTEM CONCEPT // RETAIL VOICE WORKFLOW',
+    image: voxArt,
+    alt: 'Illustration of a shopkeeper at a counter speaking to a voice billing terminal at sunset',
   },
   {
-    number: '02',
-    title: 'ILLORA AI',
-    subtitle: 'Enterprise Intelligence Platform',
+    id: 'illora-ai',
+    title: 'Illora AI',
+    subtitle: 'Enterprise intelligence platform',
     status: 'Concept',
     description:
-      'Developed a concept for a modular AI platform that turns business data into prioritized recommendations across sales, marketing, finance and demand forecasting.',
-    accentColor: '#FFAE62',
-    moodLabel: 'PLATFORM CONCEPT // MODULAR INTELLIGENCE',
+      'A concept for a modular AI platform that turns business data into prioritized recommendations across sales, marketing, finance and demand forecasting.',
+    image: illoraArt,
+    alt: 'Illustration of a person studying translucent forecasting charts above a city at dusk',
   },
   {
-    number: '03',
-    title: 'PIXWALL',
-    subtitle: 'Poster E-Commerce Platform',
-    status: 'Planned Product',
+    id: 'pixwall',
+    title: 'Pixwall',
+    subtitle: 'Poster e-commerce platform',
+    status: 'Planned product',
     description:
-      'Planning a responsive storefront for posters and personalized visual products.',
+      'A responsive storefront for posters and personalized visual products.',
     technologies: ['React', 'Vite', 'Tailwind CSS', 'Supabase'],
-    accentColor: '#D77A9D',
-    moodLabel: 'PLANNED STOREFRONT // VISUAL COMMERCE',
+    image: pixwallArt,
+    alt: 'Illustration of a sunlit studio wall covered in framed abstract sunset posters',
   },
   {
-    number: '04',
-    title: 'CREATORS',
-    subtitle: 'Digital Services Initiative',
-    status: 'In Development',
+    id: 'creators',
+    title: 'Creators',
+    subtitle: 'Digital services initiative',
+    status: 'In development',
     description:
-      'Developing a digital-services concept covering website and landing-page development, SEO, digital marketing and branding.',
-    deliverablesNote:
-      'Posters, logos and promotional content created for social media and small businesses.',
-    accentColor: '#FFD078',
-    moodLabel: 'IN DEVELOPMENT // DIGITAL & CREATIVE STUDIO',
+      'A digital-services concept covering websites and landing pages, SEO, digital marketing and branding.',
+    note: 'Includes posters, logos and promotional content made for social media and small businesses.',
+    image: creatorsArt,
+    alt: 'Illustration of two designers working at monitors in a studio with a cinema camera and softboxes',
   },
 ];
 
@@ -137,80 +125,47 @@ export const EDUCATION: EducationItem[] = [
     degree: 'B.E. Computer Science and Engineering',
     institution: 'Sethu Institute of Technology',
     status: 'Second year completed',
-    level: 'UNDERGRADUATE',
   },
   {
     id: 'hsc',
-    degree: 'Higher Secondary Education',
+    degree: 'Higher secondary education',
     institution: 'OCPM Girls Higher Secondary School, Madurai',
     status: 'Completed',
-    level: 'HIGHER SECONDARY',
   },
 ];
 
 export const CERTIFICATIONS: CertificationItem[] = [
   {
     id: 'tnwise-2025',
-    index: '01',
     title: 'TNWISE 2025',
     subtitle: 'Certificate of Appreciation',
     organization: 'TANCAM / Rajalakshmi Engineering College',
     recognition:
-      'Participation in TNWISE 2025 Hackathon under the theme Smart Assistive Technology.',
+      'Participation in the TNWISE 2025 Hackathon under the theme Smart Assistive Technology.',
     date: '11 April 2025',
     image: '/images/certificates/tnwise-2025.webp',
-    alt: 'Authentic TNWISE 2025 Certificate of Appreciation awarded to Kanimozhi M by TANCAM and Rajalakshmi Engineering College on 11 April 2025',
+    alt: 'TNWISE 2025 Certificate of Appreciation awarded to Kanimozhi M by TANCAM and Rajalakshmi Engineering College on 11 April 2025',
   },
   {
     id: 'edii-student-innovator',
-    index: '02',
-    title: 'STUDENT INNOVATOR',
+    title: 'Student Innovator',
     subtitle: 'Certificate of Appreciation',
     organization:
       'Entrepreneurship Development and Innovation Institute (EDII-TN)',
-    recognition: 'Nimirndhu Nil Hackathon – Regional Level Bootcamp.',
+    recognition: 'Nimirndhu Nil Hackathon, regional level bootcamp.',
     location: 'Madurai',
     date: '24 July 2026',
     image: '/images/certificates/edii-student-innovator.webp',
-    alt: 'Authentic EDII-TN Student Innovator Certificate of Appreciation awarded to Kanimozhi M for Nimirndhu Nil Hackathon in Madurai dated 24 July 2026',
+    alt: 'EDII-TN Student Innovator Certificate of Appreciation awarded to Kanimozhi M for the Nimirndhu Nil Hackathon in Madurai, dated 24 July 2026',
   },
   {
     id: 'science-day-2025',
-    index: '03',
-    title: 'SCIENCE DAY 2025',
+    title: 'Science Day 2025',
     subtitle: 'Project Expo Recognition',
     organization: 'Sethu Institute of Technology',
     recognition: 'Lock Project Prize.',
     date: '28 September 2025',
     image: '/images/certificates/science-day-2025.webp',
-    alt: 'Authentic Science Day 2025 Project Expo Lock Project Prize Certificate awarded to M. Kanimozhi by Sethu Institute of Technology on 28 September 2025',
+    alt: 'Science Day 2025 Project Expo Lock Project Prize certificate awarded to M. Kanimozhi by Sethu Institute of Technology on 28 September 2025',
   },
 ];
-
-export const PERSONAL_DETAILS = {
-  location: 'Madurai, India',
-  languages: [
-    {
-      name: 'Tamil',
-      proficiency: 'Highly Proficient',
-      scriptSample: 'தமிழ்',
-    },
-    {
-      name: 'English',
-      proficiency: 'Highly Proficient',
-      scriptSample: 'EN',
-    },
-  ] satisfies LanguageItem[],
-  editorialNote:
-    'Rooted in Madurai with an eye for sunset-lit frames, bold poster typography, and ideas that translate technical concepts into clear human experiences.',
-};
-
-export const CONTACT_INFO = {
-  heading: "LET'S CREATE SOMETHING.",
-  ctaText: "Have a project or opportunity? Let's connect.",
-  phoneDisplay: '+91 88258 18646',
-  phoneHref: 'tel:+918825818646',
-  email: 'kkanimozhi927@gmail.com',
-  emailHref: 'mailto:kkanimozhi927@gmail.com',
-  instagramStatus: 'Instagram link will be added once URL is provided.',
-};
