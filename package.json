@@ -9,8 +9,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/arima": "^6.0.1",
-    "@fontsource-variable/hanken-grotesk": "^6.0.1",
+    "@fontsource-variable/anek-tamil": "^6.0.0",
+    "@gsap/react": "^2.1.2",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.32",
     "lucide-react": "^0.511.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"

@@ -1,30 +1,25 @@
-/*
- * Colour comes from the two portraits: the grey-lilac studio backdrop of the
- * photograph, and the aubergine linework, violet and coral of the illustration.
- */
+/* A sunset over the bay, seen from after dark. */
 @theme {
-  --color-mist: #eeedf2;
-  --color-studio: #c4c3cb;
-  --color-aubergine: #2a1233;
-  --color-violet: #55309a;
-  --color-coral: #ff9a83;
+  --color-night: #13132a;
+  --color-dusk: #211f47;
+  --color-violet: #6a43a8;
+  --color-orchid: #d86bb0;
+  --color-pink: #ffb0c8;
+  --color-coral: #ff8a7c;
+  --color-cream: #ffeacb;
 
-  /* Arima was first released as "Arima Madurai": one voice for Latin and Tamil. */
-  --font-display: 'Arima Variable', Georgia, serif;
-  --font-sans: 'Hanken Grotesk Variable', system-ui, -apple-system, sans-serif;
-
-  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  /* One family for Latin and Tamil; its width axis separates titles from text. */
+  --font-sans: 'Anek Tamil Variable', system-ui, -apple-system, sans-serif;
 }
 
 :root {
+  --gutter: clamp(1rem, 4vw, 3.5rem);
   --header-h: 3.5rem;
-  --gutter: clamp(1.25rem, 4.2vw, 4rem);
-  --section-y: 3.25rem;
+  --section-y: clamp(3rem, 7vw, 6rem);
 }
 
 @media (min-width: 48rem) {
   :root {
-    --header-h: 4.5rem;
-    --section-y: clamp(5rem, 10vw, 9.5rem);
+    --header-h: 4.25rem;
   }
 }

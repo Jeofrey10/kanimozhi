@@ -1,57 +1,71 @@
-import type { CSSProperties } from 'react';
-import portrait from '../../assets/kanimozhi-portrait.webp';
-import { ABOUT } from '../../data/portfolio';
-import { useScrollProgress } from '../../hooks/useMotion';
-import { InkText } from '../ui/InkText';
-
-/** Words darken in reading order as the block scrolls up the screen. */
-function ReadAlong({ paragraphs }: { paragraphs: string[] }) {
-  const ref = useScrollProgress<HTMLDivElement>();
-  const total = paragraphs.join(' ').split(' ').length;
-  let index = 0;
-
-  return (
-    <div
-      ref={ref}
-      className="mt-4 max-w-[36rem] space-y-3 md:mt-8 md:space-y-5 md:text-xl md:leading-relaxed"
-    >
-      {paragraphs.map((text) => (
-        <p key={text}>
-          {text.split(' ').map((word, i) => (
-            <span
-              key={i}
-              className="read-word"
-              style={{ '--at': (index++ / total).toFixed(3) } as CSSProperties}
-            >
-              {word}{' '}
-            </span>
-          ))}
-        </p>
-      ))}
-    </div>
-  );
-}
+import { useRef } from 'react';
+import portrait from '../../assets/portrait-cutout.webp';
+import { ABOUT, EDUCATION } from '../../data/portfolio';
+import { gsap, MOTION_OK, useGSAP } from '../../lib/motion';
+import { Heading } from '../ui/Heading';
 
 export function AboutSection() {
-  const portraitRef = useScrollProgress<HTMLDivElement>();
+  const ref = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      gsap.matchMedia().add(MOTION_OK, () => {
+        gsap.fromTo(
+          '.story',
+          { '--read': '0%' },
+          {
+            '--read': '130%',
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '.story',
+              start: 'top 85%',
+              end: 'bottom 62%',
+              scrub: true,
+            },
+          },
+        );
+        gsap.from('.portrait-card', {
+          clipPath: 'polygon(0 100%, 100% 100%, 100% 100%, 0 100%)',
+          duration: 1.2,
+          ease: 'expo.out',
+          scrollTrigger: { trigger: '.portrait-card', start: 'top 80%' },
+        });
+        gsap.fromTo(
+          '.portrait-card img',
+          { yPercent: 14 },
+          {
+            yPercent: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '.portrait-card',
+              start: 'top bottom',
+              end: 'bottom 80%',
+              scrub: true,
+            },
+          },
+        );
+        gsap.from('.study', {
+          x: 80,
+          opacity: 0,
+          stagger: 0.12,
+          duration: 1,
+          ease: 'expo.out',
+          scrollTrigger: { trigger: '.study', start: 'top 90%' },
+        });
+      });
+    },
+    { scope: ref },
+  );
 
   return (
     <section
+      ref={ref}
       id="about"
       aria-labelledby="about-heading"
-      className="overflow-hidden bg-studio"
+      className="about"
     >
-      <div className="wrap grid lg:grid-cols-12 lg:gap-x-8">
-        <div className="pt-13 md:pt-20 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:self-center lg:py-32">
-          <h2 id="about-heading" className="section-title">
-            <InkText text={ABOUT.heading} />
-          </h2>
-          <ReadAlong paragraphs={ABOUT.paragraphs} />
-        </div>
-        <div
-          ref={portraitRef}
-          className="mx-auto mt-2 w-full max-w-60 md:mt-6 md:max-w-[42rem] self-end overflow-hidden lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:mt-16"
-        >
+      <div className="wrap about-grid">
+        <div className="portrait-card">
           <img
             src={portrait}
             width={935}
@@ -59,8 +73,25 @@ export function AboutSection() {
             loading="lazy"
             decoding="async"
             alt="Portrait photograph of Kanimozhi in a black blazer"
-            className="portrait-blend portrait-move w-full"
           />
+        </div>
+        <div>
+          <Heading id="about-heading">{ABOUT.heading}</Heading>
+          <div className="story">
+            {ABOUT.paragraphs.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
+          </div>
+          <h3 className="sr-only">Education</h3>
+          <ul className="studies">
+            {EDUCATION.map((item) => (
+              <li key={item.id} className="study">
+                <h4>{item.degree}</h4>
+                <p>{item.institution}</p>
+                <p className="text-pink">{item.status}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

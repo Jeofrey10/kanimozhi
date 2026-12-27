@@ -1,43 +1,54 @@
-import { Fragment } from 'react';
-import type { CSSProperties } from 'react';
+import { useRef } from 'react';
 import { SKILL_GROUPS } from '../../data/portfolio';
-import { InkText } from '../ui/InkText';
-import { Seen } from '../ui/Seen';
+import { gsap, MOTION_OK, useGSAP } from '../../lib/motion';
+import { Heading } from '../ui/Heading';
 
 export function SkillsSection() {
+  const ref = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      gsap.matchMedia().add(MOTION_OK, () => {
+        gsap.utils.toArray<HTMLElement>('.skill-row').forEach((row, i) => {
+          // Rows drive in from opposite sides and brake into place.
+          gsap.from(row.querySelectorAll('li'), {
+            x: () => (i % 2 ? -1 : 1) * innerWidth * 0.55,
+            stagger: { each: 0.04, from: i % 2 ? 'end' : 'start' },
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: row,
+              start: 'top 100%',
+              end: 'top 62%',
+              scrub: 0.5,
+            },
+          });
+        });
+      });
+    },
+    { scope: ref },
+  );
+
   return (
     <section
+      ref={ref}
       id="skills"
       aria-labelledby="skills-heading"
-      className="section pb-0!"
+      className="section overflow-hidden pt-0!"
     >
       <div className="wrap">
-        <h2 id="skills-heading" className="section-title">
-          <InkText text="What I work with" />
-        </h2>
-        <dl className="mt-6 space-y-5 md:mt-16 md:space-y-12">
+        <Heading id="skills-heading">What I work with</Heading>
+        <div className="skill-rows">
           {SKILL_GROUPS.map((group) => (
-            <Seen
-              key={group.id}
-              className="set-row grid gap-x-8 gap-y-0.5 md:grid-cols-12 md:items-baseline"
-            >
-              <dt className="text-violet md:col-span-3">{group.category}</dt>
-              <dd className="font-display text-[clamp(1.375rem,3.2vw,2.75rem)] font-light leading-tight md:col-span-9">
-                {group.items.map((item, i) => (
-                  <Fragment key={item}>
-                    <span
-                      className="set-item whitespace-nowrap"
-                      style={{ '--i': i } as CSSProperties}
-                    >
-                      {item}
-                      {i < group.items.length - 1 && ','}
-                    </span>{' '}
-                  </Fragment>
+            <div key={group.id} className="skill-row">
+              <h3>{group.category}</h3>
+              <ul>
+                {group.items.map((item) => (
+                  <li key={item}>{item}</li>
                 ))}
-              </dd>
-            </Seen>
+              </ul>
+            </div>
           ))}
-        </dl>
+        </div>
       </div>
     </section>
   );

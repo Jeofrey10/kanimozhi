@@ -37,7 +37,7 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const ABOUT = {
-  heading: 'More than just code.',
+  heading: 'More than just code',
   paragraphs: [
     'I’m interested in where careful engineering and visual direction meet. That covers software development, modern web technologies and AI-driven applications, alongside graphic design, poster composition, branding and content creation.',
     'I’m rooted in Madurai, with an eye for sunset-lit frames, bold poster typography, and ideas that turn technical concepts into clear human experiences.',
@@ -68,7 +68,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     id: 'languages',
-    category: 'Languages, both highly proficient',
+    category: 'Languages (highly proficient)',
     items: ['Tamil', 'English'],
   },
 ];

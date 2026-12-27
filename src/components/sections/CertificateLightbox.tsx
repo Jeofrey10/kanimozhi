@@ -10,7 +10,7 @@ interface CertificateLightboxProps {
 }
 
 const iconButton =
-  'inline-flex size-11 items-center justify-center rounded-full transition-colors hover:bg-aubergine hover:text-mist focus-visible:outline-offset-0';
+  'inline-flex size-11 items-center justify-center rounded-full transition-colors hover:bg-pink hover:text-night focus-visible:outline-offset-0';
 
 export function CertificateLightbox({
   certificates,
@@ -56,7 +56,7 @@ export function CertificateLightbox({
             <h3
               id="certificate-viewer-title"
               aria-live="polite"
-              className="text-xl font-normal sm:text-2xl"
+              className="text-2xl font-extrabold uppercase [font-stretch:75%]"
             >
               {cert.title}
             </h3>

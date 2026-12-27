@@ -1,34 +1,52 @@
-import { useState } from 'react';
-import type { CSSProperties } from 'react';
+import { useRef, useState } from 'react';
 import { CERTIFICATIONS } from '../../data/portfolio';
-import { useSeen } from '../../hooks/useMotion';
-import { InkText } from '../ui/InkText';
+import { gsap, MOTION_OK, useGSAP } from '../../lib/motion';
+import { Heading } from '../ui/Heading';
 import { CertificateLightbox } from './CertificateLightbox';
 
 export function CertificationsSection() {
+  const ref = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const ref = useSeen<HTMLUListElement>();
+
+  useGSAP(
+    () => {
+      gsap
+        .matchMedia()
+        .add({ motion: MOTION_OK, wide: '(min-width: 48rem)' }, (context) => {
+          const { motion, wide } = context.conditions as Record<
+            string,
+            boolean
+          >;
+          if (!motion) return;
+          // Dealt from one stack: each card starts on top of the middle one.
+          gsap.from('.cert', {
+            xPercent: (i) => (wide ? (1 - i) * 105 : 0),
+            y: 160,
+            rotation: (i) => (i - 1) * 12 + 4,
+            opacity: 0,
+            duration: 1.3,
+            stagger: 0.1,
+            ease: 'expo.out',
+            clearProps: 'transform',
+            scrollTrigger: { trigger: '.certs', start: 'top 85%' },
+          });
+        });
+    },
+    { scope: ref },
+  );
 
   return (
     <section
+      ref={ref}
       id="certificates"
       aria-labelledby="certificates-heading"
-      className="section overflow-hidden bg-studio"
+      className="section overflow-hidden pt-0!"
     >
       <div className="wrap">
-        <h2 id="certificates-heading" className="section-title">
-          <InkText text="Certificates" />
-        </h2>
-        <ul
-          ref={ref}
-          className="deal mt-6 grid gap-x-8 gap-y-7 md:mt-16 md:grid-cols-3"
-        >
+        <Heading id="certificates-heading">Certificates</Heading>
+        <ul className="certs">
           {CERTIFICATIONS.map((cert, index) => (
-            <li
-              key={cert.id}
-              style={{ '--i': index } as CSSProperties}
-              className="deal-card group relative grid grid-cols-[8.5rem_minmax(0,1fr)] items-start gap-x-4 md:block"
-            >
+            <li key={cert.id} className="cert">
               <img
                 src={cert.image}
                 alt=""
@@ -36,28 +54,18 @@ export function CertificationsSection() {
                 height={682}
                 loading="lazy"
                 decoding="async"
-                className="deal-image aspect-[3/2] w-full bg-white object-contain"
               />
               <div>
-                <h3 className="text-[1.375rem] md:mt-6 md:text-[1.875rem]">
-                  {cert.title}
-                </h3>
-                <p className="mt-1 text-[0.9375rem] md:mt-3 md:text-[1.0625rem]">
-                  {cert.recognition}
-                </p>
-                <p className="mt-1 text-sm md:mt-3 md:text-base">
+                <h3>{cert.title}</h3>
+                <p>{cert.recognition}</p>
+                <p className="cert-meta">
                   {cert.organization}
-                </p>
-                <p className="text-sm md:text-base">
+                  <br />
                   {cert.location ? `${cert.location}, ` : ''}
                   {cert.date}
                 </p>
                 {/* The button's ::after covers the card, so the image opens it too. */}
-                <button
-                  type="button"
-                  onClick={() => setActiveIndex(index)}
-                  className="text-link mt-1 py-1 md:mt-3 md:py-2 text-base after:absolute after:inset-0 group-hover:decoration-2"
-                >
+                <button type="button" onClick={() => setActiveIndex(index)}>
                   View certificate
                   <span className="sr-only">: {cert.title}</span>
                 </button>
