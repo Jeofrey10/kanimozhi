@@ -1,44 +1,32 @@
 import { useEffect, useState } from 'react';
-import type { SectionId } from '../types/portfolio';
 
-const SECTION_IDS: SectionId[] = [
-  'home',
-  'about',
-  'work',
-  'contact',
-];
-
-export function useActiveSection() {
-  const [active, setActive] = useState<SectionId>('home');
+/** Returns the id of the section crossing the middle of the viewport, if any. */
+export function useActiveSection(ids: string[]) {
+  const [active, setActive] = useState<string | null>(null);
+  const key = ids.join(' ');
 
   useEffect(() => {
-    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
-      (el): el is HTMLElement => el !== null,
-    );
-
-    if (elements.length === 0 || typeof IntersectionObserver === 'undefined') {
-      return;
-    }
-
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible.length > 0) {
-          setActive(visible[0].target.id as SectionId);
+        for (const { target, isIntersecting } of entries) {
+          setActive((current) =>
+            isIntersecting
+              ? target.id
+              : current === target.id
+                ? null
+                : current,
+          );
         }
       },
-      {
-        rootMargin: '-25% 0px -45% 0px',
-        threshold: [0.1, 0.25, 0.5],
-      },
+      { rootMargin: '-45% 0px -54% 0px' },
     );
 
-    elements.forEach((el) => observer.observe(el));
+    for (const id of key.split(' ')) {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    }
     return () => observer.disconnect();
-  }, []);
+  }, [key]);
 
   return active;
 }

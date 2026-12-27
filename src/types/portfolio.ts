@@ -1,36 +1,28 @@
-export type SectionId =
-  | 'home'
-  | 'about'
-  | 'work'
-  | 'contact';
-
 export interface NavItem {
-  id: SectionId;
+  id: string;
   label: string;
-  href: string;
+  /** Hidden on small screens so the header never needs a menu button. */
+  wideOnly?: boolean;
 }
 
 export interface SkillGroup {
   id: string;
-  index: string;
   category: string;
-  subtitle: string;
   items: string[];
 }
 
-export type ProjectStatus = 'Concept' | 'Planned Product' | 'In Development';
+export type ProjectStatus = 'Concept' | 'Planned product' | 'In development';
 
 export interface ProjectItem {
-  number: string;
+  id: string;
   title: string;
   subtitle: string;
   status: ProjectStatus;
   description: string;
-  architecture?: string;
-  deliverablesNote?: string;
+  note?: string;
   technologies?: string[];
-  accentColor: string;
-  moodLabel: string;
+  image: string;
+  alt: string;
 }
 
 export interface EducationItem {
@@ -38,12 +30,10 @@ export interface EducationItem {
   degree: string;
   institution: string;
   status: string;
-  level: string;
 }
 
 export interface CertificationItem {
   id: string;
-  index: string;
   title: string;
   subtitle: string;
   organization: string;
@@ -52,10 +42,4 @@ export interface CertificationItem {
   date: string;
   image: string;
   alt: string;
-}
-
-export interface LanguageItem {
-  name: string;
-  proficiency: string;
-  scriptSample: string;
 }
