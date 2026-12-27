@@ -1,11 +1,19 @@
+import type { CSSProperties } from 'react';
 import { PROJECTS } from '../../data/portfolio';
+import { useScrollProgress, useSeen } from '../../hooks/useMotion';
 import type { ProjectItem } from '../../types/portfolio';
+import { InkText } from '../ui/InkText';
 
 /** Full-width spread: wide artwork, with the write-up in two columns below. */
 function WideProject({ project }: { project: ProjectItem }) {
+  const ref = useSeen<HTMLElement>();
+
   return (
-    <article className="md:col-span-12">
-      <ProjectArt project={project} className="aspect-[16/10] md:aspect-[2/1]" />
+    <article ref={ref} className="curtain md:col-span-12">
+      <ProjectArt
+        project={project}
+        className="aspect-[16/10] md:aspect-[2/1]"
+      />
       <div className="mt-6 grid gap-x-8 gap-y-4 md:grid-cols-12">
         <ProjectTitle project={project} className="md:col-span-6" />
         <ProjectText project={project} className="md:col-span-6 lg:pt-2" />
@@ -21,8 +29,10 @@ function PairedProject({
   project: ProjectItem;
   className: string;
 }) {
+  const ref = useSeen<HTMLElement>();
+
   return (
-    <article className={className}>
+    <article ref={ref} className={`curtain ${className}`}>
       <ProjectArt
         project={project}
         className="aspect-[16/10] md:aspect-auto md:h-[clamp(17rem,34vw,31rem)]"
@@ -40,14 +50,18 @@ function ProjectArt({
   project: ProjectItem;
   className: string;
 }) {
+  const ref = useScrollProgress<HTMLDivElement>();
+
   return (
-    <img
-      src={project.image}
-      alt={project.alt}
-      loading="lazy"
-      decoding="async"
-      className={`w-full object-cover ${className}`}
-    />
+    <div ref={ref} className={`frame w-full ${className}`}>
+      <img
+        src={project.image}
+        alt={project.alt}
+        loading="lazy"
+        decoding="async"
+        className="size-full object-cover"
+      />
+    </div>
   );
 }
 
@@ -59,7 +73,7 @@ function ProjectTitle({
   className: string;
 }) {
   return (
-    <div className={className}>
+    <div className={`caption ${className}`}>
       <h3 className="text-[clamp(2.25rem,4vw,3.5rem)]">{project.title}</h3>
       <p className="mt-1 text-lg text-coral">{project.subtitle}</p>
     </div>
@@ -74,7 +88,10 @@ function ProjectText({
   className: string;
 }) {
   return (
-    <div className={`max-w-[38rem] ${className}`}>
+    <div
+      style={{ '--i': 1 } as CSSProperties}
+      className={`caption max-w-[38rem] ${className}`}
+    >
       <p>{project.description}</p>
       {project.note && <p className="mt-3">{project.note}</p>}
       <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1 text-base">
@@ -102,7 +119,7 @@ export function ProjectsSection() {
     >
       <div className="wrap">
         <h2 id="work-heading" className="section-title">
-          Selected work
+          <InkText text="Selected work" />
         </h2>
         <div className="mt-12 grid gap-x-8 gap-y-20 md:mt-16 md:grid-cols-12 md:gap-y-28">
           <WideProject project={vox} />

@@ -2,6 +2,7 @@
 @import "@fontsource-variable/arima/wght.css";
 @import "@fontsource-variable/hanken-grotesk/wght.css";
 @import "./tokens.css";
+@import "./motion.css";
 
 @layer base {
   html {
@@ -106,6 +107,17 @@
     mask-composite: intersect, intersect, add;
   }
 
+  .ink-letter,
+  .name-letter {
+    display: inline-block;
+  }
+
+  /* A link underline that can be drawn: a background line, not a decoration. */
+  .underline-draw {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px
+      no-repeat;
+  }
+
   .viewer {
     margin: auto;
     width: min(64rem, calc(100vw - 2rem));
@@ -117,44 +129,6 @@
 
   .viewer::backdrop {
     background-color: rgb(42 18 51 / 0.88);
-  }
-}
-
-/* One arrival: the artwork unrolls while the name gains its weight. */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-art {
-    animation: unroll 1200ms var(--ease-settle) both;
-  }
-
-  .hero-name {
-    animation: ink-in 1400ms var(--ease-settle) both;
-  }
-
-  .viewer[open] {
-    animation: settle 280ms var(--ease-settle);
-  }
-}
-
-@keyframes unroll {
-  from {
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    clip-path: inset(0);
-  }
-}
-
-@keyframes ink-in {
-  from {
-    font-weight: 100;
-    opacity: 0;
-  }
-}
-
-@keyframes settle {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
   }
 }
 

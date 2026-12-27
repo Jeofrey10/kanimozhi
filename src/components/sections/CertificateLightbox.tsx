@@ -88,11 +88,12 @@ export function CertificateLightbox({
             </div>
           </div>
           <img
+            key={cert.id}
             src={cert.image}
             alt={cert.alt}
             width={1024}
             height={682}
-            className="max-h-[calc(100dvh-13rem)] w-full bg-white object-contain"
+            className="viewer-image max-h-[calc(100dvh-13rem)] w-full bg-white object-contain"
           />
           <p className="px-5 py-4 text-base sm:px-6">
             {cert.subtitle}, {cert.organization}. {cert.date}.

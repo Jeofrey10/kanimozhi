@@ -1,23 +1,34 @@
 import { useState } from 'react';
+import type { CSSProperties } from 'react';
 import { CERTIFICATIONS } from '../../data/portfolio';
+import { useSeen } from '../../hooks/useMotion';
+import { InkText } from '../ui/InkText';
 import { CertificateLightbox } from './CertificateLightbox';
 
 export function CertificationsSection() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const ref = useSeen<HTMLUListElement>();
 
   return (
     <section
       id="certificates"
       aria-labelledby="certificates-heading"
-      className="section bg-studio"
+      className="section overflow-hidden bg-studio"
     >
       <div className="wrap">
         <h2 id="certificates-heading" className="section-title">
-          Certificates
+          <InkText text="Certificates" />
         </h2>
-        <ul className="mt-12 grid gap-x-8 gap-y-14 md:mt-16 md:grid-cols-3">
+        <ul
+          ref={ref}
+          className="deal mt-12 grid gap-x-8 gap-y-14 md:mt-16 md:grid-cols-3"
+        >
           {CERTIFICATIONS.map((cert, index) => (
-            <li key={cert.id} className="group relative">
+            <li
+              key={cert.id}
+              style={{ '--i': index } as CSSProperties}
+              className="deal-card group relative"
+            >
               <img
                 src={cert.image}
                 alt=""
@@ -25,7 +36,7 @@ export function CertificationsSection() {
                 height={682}
                 loading="lazy"
                 decoding="async"
-                className="aspect-[3/2] w-full bg-white object-contain"
+                className="deal-image aspect-[3/2] w-full bg-white object-contain"
               />
               <h3 className="mt-6 text-[1.875rem]">{cert.title}</h3>
               <p className="mt-3">{cert.recognition}</p>

@@ -10,11 +10,7 @@ export function useActiveSection(ids: string[]) {
       (entries) => {
         for (const { target, isIntersecting } of entries) {
           setActive((current) =>
-            isIntersecting
-              ? target.id
-              : current === target.id
-                ? null
-                : current,
+            isIntersecting ? target.id : current === target.id ? null : current,
           );
         }
       },
